@@ -550,3 +550,10 @@ public/
 - Cloudflare Pages は `/foo.html` を `/foo` に転送するため、サイト内リンク・canonical・og:url・構造化データ・サイトマップ・検索インデックスはすべて `.html` なしのURLにする。
 - 実装：`src/lib/prettyUrl.js`（middleware でHTML出力時に変換）、sitemap.xml.js / search-index.json.js は直接 `.html` なしで出力。`_redirects` の転送先も `.html` なし。
 - ファイル名（astro.config の build.format 'file'）は変えない。
+
+## 同じ広告主で案件が分かれている場合（lpByCat / affLp）
+- 例：アールクリーニングは A8 で「エアコンクリーニング（トップ）」と「不用品回収」が別案件。
+  - `affUrl` … エアコンクリーニング案件（ハウスクリーニング文脈・用途指定なしのリンク）
+  - `affLp.disposal` … 不用品回収案件（`data-aff-lp="disposal"` のボタン）
+  - `lpByCat: {"ihin": "disposal"}` … 遺品整理・不用品回収の比較表・TOPタブ・サイドバーでは不用品回収案件を使う
+- AffLink に `cat` を渡すと `lpByCat[cat]` が適用される（CompareTable・CompanyBlock・Sidebar・TOP で使用）。

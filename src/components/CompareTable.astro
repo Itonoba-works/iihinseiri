@@ -23,10 +23,10 @@ const list = affFirst(companies.filter((c) => (c.categories || [c.category]).inc
     <tbody>
       {list.map((c) => (
         <tr class={c.top ? 'highlight' : undefined}>
-          <th class="c-name"><AffLink id={c.id} pos="compare-name">{c.name}</AffLink></th>
+          <th class="c-name"><AffLink id={c.id} cat={category} pos="compare-name">{c.name}</AffLink></th>
           <td class="c-type">{c.shortType || c.serviceType}</td>
           <td class="c-btn">
-            <AffLink id={c.id} class="btn-cta" pos="compare-btn">公式サイト</AffLink>
+            <AffLink id={c.id} cat={category} class="btn-cta" pos="compare-btn">公式サイト</AffLink>
           </td>
           <td class="price-cell c-price" set:html={emph(c.shortPrice || c.price)} />
           <td class="c-area">{c.shortArea || c.area}</td>

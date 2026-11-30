@@ -3,9 +3,12 @@
    リンク先は affUrl → officialUrl → サイト内 の順で解決。
    URL の差し替えは companies.json の該当社の affUrl 1箇所だけ。 */
 import companies from '../data/companies.json';
-const { id, class: cls, pos = '', style = '', lp = '' } = Astro.props;
+const { id, class: cls, pos = '', style = '', lp: lpProp = '', cat = '' } = Astro.props;
 const c = companies.find((x) => x.id === id);
 if (!c) throw new Error('[AffLink] companies.json に未登録の企業ID: ' + id);
+/* cat（比較ページ等のカテゴリ）を渡すと、companies.json の lpByCat[cat] の用途LPを使う
+   例：アールクリーニングは遺品整理・不用品回収（ihin）の文脈では不用品回収案件のリンク */
+const lp = lpProp || (cat && c.lpByCat ? (c.lpByCat[cat] || '') : '');
 /* lp="disposal" などを渡すと、companies.json の affLp からその用途のLPを使う */
 const affLpUrl = lp && c.affLp ? (c.affLp[lp] || '') : '';
 const offLpUrl = lp && c.officialLp ? (c.officialLp[lp] || '') : '';

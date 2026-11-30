@@ -23,7 +23,7 @@ const related = relatedArticles(page || pages.find((p) => p.slug === currentSlug
     <div class="side-block">
       <h2>{catLabel} {ranked.length}社</h2>
       {ranked.map((c, i) => (
-        <AffLink id={c.id} class="side-rank-item" pos="sidebar">
+        <AffLink id={c.id} cat={category} class="side-rank-item" pos="sidebar">
           <div class="side-rank-num">{i + 1}</div>
           <div>
             <div class="n">{c.name}</div>

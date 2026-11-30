@@ -38,7 +38,7 @@ const catLabel = page.slug === 'cleaning' ? 'ハウスクリーニング' : '遺
   <CompareTable category={page.slug} />
 
   <h2 id="ranking">{catLabel}サービス{list.length}社の詳細</h2>
-  {list.map((c, i) => <CompanyBlock company={c} index={i} />)}
+  {list.map((c, i) => <CompanyBlock company={c} index={i} category={page.slug} />)}
 
   <div set:html={resolveAff(outro)} />
 </ArticleLayout>
