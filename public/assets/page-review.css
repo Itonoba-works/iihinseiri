@@ -671,3 +671,12 @@ body .service-logo-area > .service-logo-link > img {
   .price-table { font-size: 12.5px; }
   .price-table th, .price-table td { padding: 9px 8px; }
 }
+
+/* キャンペーン1枚を大きく見せる（ナックダスキン年末割など）。camp-card の部品をそのまま使い、割引率だけ大きくする */
+.camp--single { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-left: auto; margin-right: auto; }
+.camp--single .camp-title { justify-content: center; text-align: center; font-size: 19px; min-height: 0; padding: 12px 12px 11px; }
+.camp-big { margin: 2px 13px 14px; text-align: center; color: #D8201F; font-size: 18px; font-weight: 800; line-height: 1.2; }
+.camp-big .camp-big-num { display: block; font-size: 64px; font-weight: 900; letter-spacing: .01em; line-height: 1.05; color: #D8201F; background: none !important; padding: 0; box-shadow: none; }
+.camp--single .cp-v { font-size: 16px; font-weight: 700; }
+.camp--single .camp-cta { min-height: 50px; font-size: 16px; }
+@media (max-width: 600px) { .camp-big .camp-big-num { font-size: 54px; } }
