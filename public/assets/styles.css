@@ -1782,3 +1782,6 @@ body { -webkit-font-smoothing: auto; }
    レイアウトに影響しない transform で、ホバーした1本だけを動かす */
 .footer-inner li a { display: inline-block; transition: transform .18s var(--ease), color .18s; }
 .footer-inner li a:hover { padding-left: 0; transform: translateX(4px); }
+/* 「お役立ち情報」見出し → 記事一覧へのリンク。見た目は他の見出しと同じ（白）、ホバーで少し薄く */
+.footer-inner h2 a.footer-head-link { color: inherit; text-decoration: none; }
+.footer-inner h2 a.footer-head-link:hover { color: #B9C6D0; }

@@ -64,7 +64,7 @@ const siteInfo = col('サイト情報');
     </div>
     {wideCols.map((c) => (
       <div class="footer-wide">
-        <h2>{c.head}</h2>
+        <h2>{c.head === 'お役立ち情報' ? <a href="/articles.html" class="footer-head-link">{c.head}</a> : c.head}</h2>
         <ul>
           {c.links.map((l) => (<li><a href={l.href}>{l.label}</a></li>))}
         </ul>
