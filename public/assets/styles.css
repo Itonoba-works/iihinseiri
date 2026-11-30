@@ -1746,3 +1746,27 @@ body { -webkit-font-smoothing: auto; }
 .end-related-card .thumb { border:0 !important; }
 /* 3社カード：解説ページへの文字リンク */
 .pick-card .pick-more { display:block; margin-top:10px; font-size:14px; color:var(--primary); text-align:center; text-decoration:underline; }
+
+/* ============ フッター v5（2026-12）: 5列 ============ */
+/* 1列目＝比較する＋ツール（縦積み）／2・3列目＝お役立ち情報／4・5列目＝徹底解説。
+   サイト情報は最下段の © の行に横一列。 */
+.footer-inner.footer-5col { grid-template-columns: 1fr 2fr 2fr; gap: 26px 34px; }
+.footer-stack > div + div { margin-top: 22px; }
+.footer-5col .footer-wide ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 22px; }
+.footer-siteinfo { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+.footer-siteinfo a { color: #B9C6D0; text-decoration: none; }
+.footer-siteinfo a:hover { color: #fff; }
+
+@media (max-width: 1024px) {
+  .footer-inner.footer-5col { grid-template-columns: 1fr 1fr; }
+  .footer-5col .footer-stack { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 26px; }
+  .footer-stack > div + div { margin-top: 0; }
+}
+@media (max-width: 560px) {
+  .footer-inner.footer-5col { grid-template-columns: 1fr; row-gap: 18px; }
+  .footer-5col .footer-stack, .footer-5col .footer-wide { grid-column: auto; order: 0; }
+  .footer-5col .footer-stack { column-gap: 16px; }
+  .footer-5col .footer-wide ul { column-gap: 14px; }
+  .footer-bottom { flex-direction: column; gap: 8px; }
+}

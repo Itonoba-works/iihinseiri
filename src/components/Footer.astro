@@ -29,6 +29,14 @@ const columns = site.footer.map((c) =>
 const at = columns.findIndex((c) => c.head === 'お役立ち情報');
 if (at >= 0) columns.splice(at + 1, 0, reviewCol);
 else columns.push(reviewCol);
+/* 2026-12 フッター5列：
+   1列目＝「比較する」の下に「ツール」を縦に積む
+   2・3列目＝お役立ち情報（リンクを2列に割る）／4・5列目＝徹底解説（同じく2列）
+   「サイト情報」は列から外し、最下段の © の行に横一列で並べる */
+const col = (h) => columns.find((c) => c.head === h);
+const leftCols = ['比較する', 'ツール'].map(col).filter(Boolean);
+const wideCols = ['お役立ち情報', '徹底解説'].map(col).filter(Boolean);
+const siteInfo = col('サイト情報');
 ---
 <footer class="site-footer">
   <div class="footer-top">
@@ -43,16 +51,33 @@ else columns.push(reviewCol);
     <p class="footer-desc">{site.description}</p>
   </div>
 
-  <div class="footer-inner">
-    {columns.map((col) => (
-      <div>
-        <h2>{col.head}</h2>
+  <div class="footer-inner footer-5col">
+    <div class="footer-stack">
+      {leftCols.map((c) => (
+        <div>
+          <h2>{c.head}</h2>
+          <ul>
+            {c.links.map((l) => (<li><a href={l.href}>{l.label}</a></li>))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    {wideCols.map((c) => (
+      <div class="footer-wide">
+        <h2>{c.head}</h2>
         <ul>
-          {col.links.map((l) => (<li><a href={l.href}>{l.label}</a></li>))}
+          {c.links.map((l) => (<li><a href={l.href}>{l.label}</a></li>))}
         </ul>
       </div>
     ))}
   </div>
 
-  <div class="footer-bottom">© 2026 {site.name} All Rights Reserved. / 記事の出典注記：2026年8月時点</div>
+  <div class="footer-bottom">
+    {siteInfo && (
+      <ul class="footer-siteinfo">
+        {siteInfo.links.map((l) => (<li><a href={l.href}>{l.label}</a></li>))}
+      </ul>
+    )}
+    <span class="footer-copy">© 2026 {site.name} All Rights Reserved. / 記事の出典注記：2026年8月時点</span>
+  </div>
 </footer>
