@@ -1774,9 +1774,7 @@ body { -webkit-font-smoothing: auto; }
 .footer-5col .footer-wide h2 { display: table; margin-left: auto; margin-right: auto; }
 /* 最下段：上にサイト情報、下に © の2行 */
 .footer-bottom { flex-direction: column; gap: 8px; }
-/* 見出しを「リンクが実際に並んでいる幅」の中央に置く。
-   列の箱いっぱいだと2列目の短いリンクの右に空きが残り、見出しが右寄りに見えるため、箱の幅を中身に合わせる */
 @media (min-width: 1025px) {
-  .footer-5col .footer-wide { width: max-content; max-width: 100%; }
-  .footer-5col .footer-wide ul { grid-template-columns: auto auto; column-gap: 40px; }
+  /* 列の幅（全体バランス）はそのまま。リンク2列のかたまりを列の中央に寄せ、見出しと中心をそろえる */
+  .footer-5col .footer-wide ul { grid-template-columns: auto auto; justify-content: center; column-gap: 48px; }
 }

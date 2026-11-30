@@ -48,7 +48,7 @@ const siteInfo = col('サイト情報');
         loading="lazy" decoding="async"
       />
     </div>
-    <p class="footer-desc">{site.description}</p>
+    <p class="footer-desc">{site.footerDesc || site.description}</p>
   </div>
 
   <div class="footer-inner footer-5col">
