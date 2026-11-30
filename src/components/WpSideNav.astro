@@ -3,6 +3,9 @@
    タグは記事の catTag を「／」で分けたもの。押すとTOPのサイト内検索にかかる */
 import companies from '../data/companies.json';
 import pages from '../data/pages.json';
+import site from '../data/site.json';
+/* ツールはヘッダーの「ツール」メニュー（site.json nav の tools）と同じものを出す */
+const tools = (site.nav.find((n) => n.key === 'tools') || {}).children || [];
 const blocks = [
   { title: '遺品整理・不用品回収', href: '/rankings/ihin.html' },
   { title: 'ハウスクリーニング', href: '/rankings/cleaning.html' }
@@ -21,7 +24,7 @@ const { tagSearch = false } = Astro.props;
   <div class="wp-widget">
     <h2 class="wp-wh">ツール</h2>
     <ul class="wp-wlist">
-      <li><a href="/checklist.html">実家じまいチェックリスト</a></li>
+      {tools.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
     </ul>
   </div>
   <div class="wp-widget">
