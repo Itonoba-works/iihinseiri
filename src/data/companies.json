@@ -157,7 +157,7 @@
     "shortFeature": "成約で最大15000円のギフト券プレゼント中"
   },
   {
-    "id": "ihinnoseiriyasan",
+    "id": "ihinnoseiriyasan", "noCta": true,
     "name": "遺品の整理屋さん",
     "category": "ihin",
     "rank": 4,
@@ -639,7 +639,7 @@
     "shortFeature": "事前見積なし・注文時に料金確定"
   },
   {
-    "id": "osoujihonpo",
+    "id": "osoujihonpo", "noCta": true,
     "name": "おそうじ本舗",
     "category": "cleaning",
     "rank": 7,

@@ -1156,6 +1156,8 @@ a[data-aff].btn-secondary:hover {
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity .18s var(--ease), transform .18s var(--ease), visibility .18s;
 }
+/* 開いたパネルとメニュー名のすき間でマウスが外れて閉じないよう、見えない橋を渡す */
+.site-nav .nav-sub::before { content: ""; position: absolute; left: 0; right: 0; top: -24px; height: 24px; }
 .site-nav .nav-item.is-open .nav-sub {
   opacity: 1; visibility: visible; pointer-events: auto;
   transform: translateX(-50%) translateY(0);

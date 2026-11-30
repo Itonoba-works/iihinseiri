@@ -5,14 +5,15 @@ const {
   text = '複数社の料金をまとめて比較',
   small = '入力1分・無料',
   label = site.estimateLabel,
-  affId = site.estimateAffId
+  affId = site.estimateAffId,
+  off = false
 } = Astro.props;
 const c = affId ? companies.find((x) => x.id === affId) : null;
 const external = c ? (c.affUrl || c.officialUrl || '') : '';
 let href = '/rankings/ihin.html';
 if (c) href = external || (c.hasReview ? '/reviews/' + c.id + '.html' : '/rankings/' + c.category + '.html#' + c.id);
 ---
-<div class="sticky-cta" id="stickyCta">
+{!off && <div class="sticky-cta" id="stickyCta">
   <div class="sticky-cta-inner">
     <div class="sticky-cta-text">
       {text}
@@ -28,4 +29,4 @@ if (c) href = external || (c.hasReview ? '/reviews/' + c.id + '.html' : '/rankin
       target={external ? '_blank' : undefined}
     >{label}</a>
   </div>
-</div>
+</div>}

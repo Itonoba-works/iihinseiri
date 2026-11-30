@@ -64,7 +64,7 @@ const body = withMidMarker(rawBody);
     { label: page.catTag, href: '/rankings/' + company.category + '.html' },
     { label: company.name }
   ]}
-  cta={{ text: company.name, small: company.shortFeature || '', label: '公式サイトを見る', affId: company.id }}
+  cta={company.noCta ? { off: true } : { text: company.name, small: company.shortFeature || '', label: '公式サイトを見る', affId: company.id }}
 >
   <section slot="before-body" class="info-box">
     <div class="label">{company.name}の強み</div>
@@ -75,10 +75,10 @@ const body = withMidMarker(rawBody);
     </table>
   </section>
 
-  <div slot="mid-cta" class="mid-cta">
+  {!company.noCta && <div slot="mid-cta" class="mid-cta">
     <div class="mid-cta-lead"><strong>{company.name}</strong>の最新の料金・キャンペーンは公式サイトで確認できます。</div>
     <AffLink id={company.id} class="btn-cta" pos="review-mid">公式サイトを見る</AffLink>
-  </div>
+  </div>}
 
   <div slot="closing-cta" class="closing-cta">
     <p class="closing-cta-lead">
@@ -86,7 +86,7 @@ const body = withMidMarker(rawBody);
     </p>
     <div class="company-actions">
       <a href={'/rankings/' + company.category + '.html'} class="btn-secondary">他社と比較する</a>
-      <AffLink id={company.id} class="btn-cta pulse" pos="review-bottom">公式サイトを見る</AffLink>
+      {!company.noCta && <AffLink id={company.id} class="btn-cta pulse" pos="review-bottom">公式サイトを見る</AffLink>}
     </div>
   </div>
 </ArticleLayout>
