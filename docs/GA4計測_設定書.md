@@ -10,6 +10,10 @@
 ## 0. 前提（完了済み）
 
 - GTM 公開済み・タグ設置済み（`src/layouts/Base.astro`）
+- **§2 GTM設定（変数5つ・トリガー・`aff_click` タグ）：2026-11-30 設定・プレビュー確認・公開済み**
+  - プレビューで `aff_id=osoujimaster` / `aff_pos=compare-name` / `aff_src=aff` を確認、「配信されたタグ」に `GA4 - CTAクリック（aff_click）`
+  - それ以前（2026-09〜11-30）は `aff_click` タグが未設定だったため、**11/30より前のCTAクリックはGA4に記録されていない**
+  - GTMの更新で追加された「Google Analytics（宛先）」タグ `Google Analytics G-P0HBQC3BJC` が同時に作成された。既存の Google タグ（GA4 - くらしの整理ナビ）と二重計測になるため一時停止する
 - GA4 内部トラフィックのデータフィルタ **有効**
 - 拡張計測機能 **ON**
 - Search Console 連携
