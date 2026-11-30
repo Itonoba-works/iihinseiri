@@ -1770,3 +1770,5 @@ body { -webkit-font-smoothing: auto; }
   .footer-5col .footer-wide ul { column-gap: 14px; }
   .footer-bottom { flex-direction: column; gap: 8px; }
 }
+/* お役立ち情報・徹底解説の見出しを、それぞれ2列分の中央に置く（下線の長さは文字幅のまま） */
+.footer-5col .footer-wide h2 { display: table; margin-left: auto; margin-right: auto; }
