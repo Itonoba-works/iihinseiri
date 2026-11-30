@@ -157,7 +157,8 @@
     "shortFeature": "成約で最大15000円のギフト券プレゼント中"
   },
   {
-    "id": "ihinnoseiriyasan", "noCta": true,
+    "id": "ihinnoseiriyasan",
+    "noCta": true,
     "name": "遺品の整理屋さん",
     "category": "ihin",
     "rank": 4,
@@ -462,10 +463,76 @@
     "shortFeature": "料金・口コミで比較／おまかせ手配も可"
   },
   {
+    "id": "nacduskin",
+    "name": "ナックダスキン",
+    "category": "cleaning",
+    "rank": 4,
+    "top": false,
+    "catch": "ダスキンのハウスクリーニング。年末割は12月18日（金）までの申し込みで見積もり価格より5%OFF",
+    "serviceType": "ダスキン加盟店",
+    "intro": "ダスキンフランチャイズチェーン加盟店の<strong>株式会社ナック ダスキン事業部</strong>が受け付けるハウスクリーニングです。エアコン・浴室・洗面所・レンジフード・キッチン・トイレ・家じゅうまとめての掃除まで、厳しい研修を受けた自社スタッフが作業します。エアコンクリーニングは<strong>15,400円（税込）〜</strong>。見積もり（診断）は無料です。",
+    "features": [
+      "エアコンクリーニング（壁掛け）15,400円（税込）〜",
+      "年末割：12月18日（金）までの申し込みで見積もり価格より5%OFF",
+      "厳しい研修を受けた自社スタッフが作業",
+      "複数台・複数箇所のお得なセットプラン",
+      "見積もり（診断）無料。電話・メールは24時間受付"
+    ],
+    "specs": [
+      {
+        "label": "料金目安",
+        "value": "エアコン 15,400円〜／浴室 22,000円〜／トイレ 10,340円〜（税込）"
+      },
+      {
+        "label": "キャンペーン",
+        "value": "年末割：2026年12月18日（金）までの申し込みで見積もり価格より5%OFF（作業は12月31日（木）まで）"
+      },
+      {
+        "label": "対応エリア",
+        "value": "東京・千葉・神奈川・埼玉・茨城・愛知・大阪・兵庫・福岡・札幌"
+      },
+      {
+        "label": "サービス区分",
+        "value": "ダスキンフランチャイズチェーン加盟店（自社スタッフが作業）"
+      },
+      {
+        "label": "見積もり",
+        "value": "無料。電話・メールとも24時間受付"
+      },
+      {
+        "label": "追加費用",
+        "value": "駐車できない場合は駐車料金、土日祝は休日料金が加算"
+      }
+    ],
+    "price": "エアコン 15,400円〜",
+    "area": "東京・千葉・神奈川・埼玉・茨城・愛知・大阪・兵庫・福岡・札幌",
+    "hasReview": true,
+    "officialUrl": "https://nac-duskin.com/duskin-homecleaning/",
+    "affUrl": "https://px.a8.net/svt/ejp?a8mat=4BGL08+1KK78Y+503W+62MDD",
+    "affLp": {
+      "aircon": "https://px.a8.net/svt/ejp?a8mat=4BGL08+1KK78Y+503W+5ZMCH",
+      "bath": "https://px.a8.net/svt/ejp?a8mat=4BGL08+1KK78Y+503W+5YRHE",
+      "kitchen": "https://px.a8.net/svt/ejp?a8mat=4BGL08+1KK78Y+503W+609HT",
+      "toilet": "https://px.a8.net/svt/ejp?a8mat=4BGL08+1KK78Y+503W+614CY",
+      "house": "https://px.a8.net/svt/ejp?a8mat=4BGL08+1KK78Y+503W+62MDD"
+    },
+    "officialLp": {
+      "aircon": "https://nac-duskin.com/duskin-acclean/",
+      "bath": "https://nac-duskin.com/duskin-bathcleaning/",
+      "kitchen": "https://nac-duskin.com/duskin-kitchencleaning",
+      "toilet": "https://nac-duskin.com/duskin-toiletcleaning/",
+      "house": "https://nac-duskin.com/duskin-homecleaning/"
+    },
+    "shortType": "ダスキン加盟店",
+    "shortPrice": "エアコン 15,400円〜／浴室 22,000円〜",
+    "shortArea": "東京・大阪など10地域",
+    "shortFeature": "年末割 5%OFF（12/18申込分まで）"
+  },
+  {
     "id": "migakuru",
     "name": "ミガクる",
     "category": "cleaning",
-    "rank": 4,
+    "rank": 5,
     "top": false,
     "catch": "空室清掃に特化した定額制。遺品整理後・売却前・退去前の実家清掃に最適",
     "serviceType": "自社サービス",
@@ -517,7 +584,7 @@
     "id": "kajitaku",
     "name": "カジタク",
     "category": "cleaning",
-    "rank": 5,
+    "rank": 6,
     "top": false,
     "catch": "初回1,100円OFF。WAON POINTも貯まる、見積もり訪問なしの一律料金",
     "serviceType": "自社サービス",
@@ -579,7 +646,7 @@
     "id": "tokyogas",
     "name": "東京ガスのハウスクリーニング",
     "category": "cleaning",
-    "rank": 6,
+    "rank": 7,
     "top": false,
     "catch": "事前見積なし・注文時に料金確定。エアコンは2台目以降9,900円（税込）〜",
     "serviceType": "自社サービス",
@@ -639,10 +706,11 @@
     "shortFeature": "事前見積なし・注文時に料金確定"
   },
   {
-    "id": "osoujihonpo", "noCta": true,
+    "id": "osoujihonpo",
+    "noCta": true,
     "name": "おそうじ本舗",
     "category": "cleaning",
-    "rank": 7,
+    "rank": 8,
     "top": false,
     "catch": "全国展開の大手ブランド・訪問見積もり無料",
     "serviceType": "自社サービス",
@@ -691,7 +759,7 @@
       "cleaning",
       "ihin"
     ],
-    "rank": 8,
+    "rank": 9,
     "top": false,
     "catch": "不用品回収とハウスクリーニングをまとめて依頼できる。1都3県は出張費0円",
     "serviceType": "自社施工",
@@ -813,7 +881,7 @@
     "id": "osoujimaster",
     "name": "お掃除マスター",
     "category": "cleaning",
-    "rank": 9,
+    "rank": 10,
     "top": false,
     "catch": "エアコン内部洗浄 10,780円〜。全国の加盟店が訪問し、出張費・追加料金なし",
     "serviceType": "加盟店紹介型",
@@ -866,7 +934,7 @@
     "id": "housecleaning110",
     "name": "ハウスクリーニング110番",
     "category": "cleaning",
-    "rank": 10,
+    "rank": 11,
     "top": false,
     "catch": "シェアリングテクノロジー運営。エアコン分解洗浄 15,200円〜、水回りセット 43,800円〜",
     "serviceType": "加盟店紹介型",
@@ -919,7 +987,7 @@
     "id": "machino-housecleaning",
     "name": "あなたの町のハウスクリーニング屋さん",
     "category": "cleaning",
-    "rank": 11,
+    "rank": 12,
     "top": false,
     "catch": "自社スタッフが施工。14,300円〜、提示した金額から追加費用なし",
     "serviceType": "自社サービス",

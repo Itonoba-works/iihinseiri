@@ -269,6 +269,25 @@
       "note": "公式サイトの対応地域（拡大中）。地域により対応可否が異なる",
       "source": "https://machino-housecleaning.com/",
       "checked": "2026-11-02"
+    },
+    "nacduskin": {
+      "type": "list",
+      "verified": true,
+      "prefs": [
+        "東京都",
+        "千葉県",
+        "神奈川県",
+        "埼玉県",
+        "茨城県",
+        "愛知県",
+        "大阪府",
+        "兵庫県",
+        "福岡県",
+        "北海道"
+      ],
+      "note": "公式LPに記載の地域：東京・千葉・神奈川・埼玉・茨城・愛知・大阪・兵庫・福岡・札幌（北海道は札幌）。各地域内の対応範囲は問い合わせで確認",
+      "source": "https://nac-duskin.com/duskin-homecleaning/",
+      "checked": "2026-12-01"
     }
   }
 }
