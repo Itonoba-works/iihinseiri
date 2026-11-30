@@ -145,7 +145,8 @@
     "thumb": [
       "信頼できる",
       "業者の見分け方"
-    ]
+    ],
+    "footerLabel": "いい業者の見分け方"
   },
   {
     "slug": "ihin-price",
@@ -172,7 +173,8 @@
     "thumb": [
       "遺品整理の",
       "料金相場"
-    ]
+    ],
+    "footerLabel": "遺品整理の料金相場"
   },
   {
     "slug": "seizen",
@@ -200,7 +202,8 @@
     "thumb": [
       "50代から始める",
       "生前整理"
-    ]
+    ],
+    "footerLabel": "50代からの生前整理"
   },
   {
     "slug": "huyouhin",
@@ -226,7 +229,8 @@
     "thumb": [
       "不用品回収の",
       "相場と安くするコツ"
-    ]
+    ],
+    "footerLabel": "不用品回収の相場"
   },
   {
     "slug": "gomiyashiki",
@@ -253,7 +257,8 @@
     "thumb": [
       "ゴミ屋敷の",
       "片付け費用"
-    ]
+    ],
+    "footerLabel": "ゴミ屋敷の片付け費用"
   },
   {
     "slug": "jikka-enkaku",
@@ -281,7 +286,8 @@
     "thumb": [
       "遠方の実家を",
       "片付ける方法"
-    ]
+    ],
+    "footerLabel": "遠方の実家の片付け方"
   },
   {
     "slug": "souzoku-houki",
@@ -309,7 +315,8 @@
     "thumb": [
       "相続放棄と",
       "遺品整理"
-    ]
+    ],
+    "footerLabel": "相続放棄と遺品整理"
   },
   {
     "slug": "jikka-kyoudai",
@@ -337,7 +344,8 @@
     "thumb": [
       "きょうだいと",
       "揉めない実家じまい"
-    ]
+    ],
+    "footerLabel": "きょうだいで進める実家の片付け"
   },
   {
     "slug": "rcleaning",
@@ -375,7 +383,8 @@
     "thumb": [
       "退去時の",
       "クリーニング"
-    ]
+    ],
+    "footerLabel": "退去時クリーニング"
   },
   {
     "slug": "combo",
@@ -401,7 +410,8 @@
     "thumb": [
       "回収と掃除を",
       "まとめて頼む"
-    ]
+    ],
+    "footerLabel": "回収と掃除をまとめて"
   },
   {
     "slug": "osoujimaster",
@@ -484,7 +494,8 @@
     "thumb": [
       "亡くなった後の",
       "手続きと遺品整理"
-    ]
+    ],
+    "footerLabel": "親が亡くなった後の手続き"
   },
   {
     "slug": "keiyaku-kaiyaku",
@@ -513,7 +524,8 @@
       "亡くなった後の",
       "契約解約"
     ],
-    "thumbCat": "手続き"
+    "thumbCat": "手続き",
+    "footerLabel": "契約の解約手続き"
   },
   {
     "slug": "password-note",
@@ -540,7 +552,8 @@
     "thumb": [
       "パスワード",
       "管理ノート"
-    ]
+    ],
+    "footerLabel": "パスワード管理ノート"
   },
   {
     "slug": "hitorikko",
@@ -568,6 +581,7 @@
     "thumb": [
       "一人っ子の",
       "実家じまい"
-    ]
+    ],
+    "footerLabel": "一人っ子の実家じまい"
   }
 ]
