@@ -1772,3 +1772,5 @@ body { -webkit-font-smoothing: auto; }
 }
 /* お役立ち情報・徹底解説の見出しを、それぞれ2列分の中央に置く（下線の長さは文字幅のまま） */
 .footer-5col .footer-wide h2 { display: table; margin-left: auto; margin-right: auto; }
+/* 最下段：上にサイト情報、下に © の2行 */
+.footer-bottom { flex-direction: column; gap: 8px; }
