@@ -1778,3 +1778,7 @@ body { -webkit-font-smoothing: auto; }
   /* 列の幅（全体バランス）はそのまま。リンク2列のかたまりを列の中央に寄せ、見出しと中心をそろえる */
   .footer-5col .footer-wide ul { grid-template-columns: auto auto; justify-content: center; column-gap: 48px; }
 }
+/* フッターリンクのホバー：padding で右にずらすと auto 幅の列ごと動くため、
+   レイアウトに影響しない transform で、ホバーした1本だけを動かす */
+.footer-inner li a { display: inline-block; transition: transform .18s var(--ease), color .18s; }
+.footer-inner li a:hover { padding-left: 0; transform: translateX(4px); }
