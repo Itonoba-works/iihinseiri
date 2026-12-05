@@ -608,7 +608,8 @@
       "大掃除を",
       "プロに頼むなら"
     ],
-    "footerLabel": "大掃除をプロに頼む"
+    "footerLabel": "大掃除をプロに頼む",
+    "published": "2026-12-05"
   },
   {
     "slug": "hakajimai",
@@ -635,6 +636,7 @@
       "墓じまいが",
       "過去最多に"
     ],
-    "footerLabel": "墓じまいの手続き"
+    "footerLabel": "墓じまいの手続き",
+    "published": "2026-12-05"
   }
 ]

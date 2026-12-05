@@ -573,3 +573,7 @@ body:has(.wp-layout) { background:#fff; }
 .wp-results .th { border:1px solid #BFC9CF; box-sizing:border-box; background:#fff; }
 /* アイキャッチがグレー地になったので枠線は外す */
 .wp-card .thumb, .wp-results .th { border:0 !important; }
+
+/* New ラベル：pages.json の published から30日以内の記事に表示（判定は site.js、開いた日の日付で行う） */
+.wp-card .thumb .new-badge { position:absolute; top:8px; right:8px; z-index:2; display:inline-flex; align-items:center; gap:4px; padding:3px 8px 3px 6px; background:#D8201F; color:#fff; font-size:12px; font-weight:700; line-height:1.4; border-radius:3px; }
+.wp-card .thumb .new-badge[hidden] { display:none; }

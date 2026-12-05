@@ -326,7 +326,8 @@ src/data/companies.json
 1. `src/content/articles/{slug}.html` に本文を置く
 2. `src/data/pages.json` の**末尾**に1件足す（`type: "article"`）。末尾ほど新しい記事として、TOPの「新着・人気記事」と記事一覧の先頭に出ます
 3. アイキャッチは `pages.json` に `"thumb": ["1行目", "2行目"]` を書き、`python3 scripts/make-thumbs.py` で作る（`public/images/articles/{slug}.webp` と `{slug}-s.webp`）
-4. `pages.json` に `footerLabel`（フッター用の短い名前）を必ず書く。フッターの「お役立ち情報」には記事が自動で全件出る
+4. `pages.json` に `published`（公開日 `"2026-12-05"` の形）を書く。記事一覧とTOPの新着に、公開から30日間「New」ラベルが出る（判定は `site.js`、開いた日の日付で行うので自動で消える）。画面や構造化データに日付は出さない
+4-2. `pages.json` に `footerLabel`（フッター用の短い名前）を必ず書く。フッターの「お役立ち情報」には記事が自動で全件出る
 5. **公開前に、記事一覧・フッター・サイトマップに出ていることを必ず確認する**（記事の追加は、この3か所への反映までがセット）
 
 ```bash

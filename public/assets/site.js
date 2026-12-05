@@ -290,3 +290,17 @@
     q.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   });
 })();
+
+/* New ラベル：data-published（YYYY-MM-DD）から30日以内なら表示。開いた日で判定するので、期限を過ぎると自動で消える */
+(function () {
+  function run() {
+  var DAYS = 30, now = Date.now();
+  document.querySelectorAll('[data-published]').forEach(function (el) {
+    var d = Date.parse(el.getAttribute('data-published') + 'T00:00:00+09:00');
+    if (!isNaN(d) && now - d >= 0 && now - d < DAYS * 864e5) {
+      var b = el.querySelector('.new-badge'); if (b) b.hidden = false;
+    }
+  });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();

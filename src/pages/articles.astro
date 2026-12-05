@@ -43,9 +43,10 @@ const jsonLd = [
       </form>
       <div class="wp-grid">
         {articles.map((a) => (
-          <a href={'/articles/' + a.slug + '.html'} class="wp-card">
+          <a href={'/articles/' + a.slug + '.html'} class="wp-card" data-published={a.published}>
             <span class="thumb">
-              <img src={'/images/articles/' + a.slug + '.webp'} alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+              <span class="new-badge" hidden><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M12 2l2.4 6.9L21 10l-5.3 4.2L17.6 21 12 17.3 6.4 21l1.9-6.8L3 10l6.6-1.1z"/></svg>New</span>
+                <img src={'/images/articles/' + a.slug + '.webp'} alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.style.display='none'" />
             </span>
             <span class="ttl">{shortTitle(a.h1)}</span>
           </a>
