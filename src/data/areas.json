@@ -288,6 +288,13 @@
       "note": "公式LPに記載の地域：東京・千葉・神奈川・埼玉・茨城・愛知・大阪・兵庫・福岡・札幌（北海道は札幌）。各地域内の対応範囲は問い合わせで確認",
       "source": "https://nac-duskin.com/duskin-homecleaning/",
       "checked": "2026-12-01"
+    },
+    "osoujinikotto": {
+      "type": "all",
+      "verified": true,
+      "note": "全国のおそうじニコッと加盟店が、それぞれの地域を担当",
+      "source": "https://osoujinikotto.site/area/",
+      "checked": "2026-12-05"
     }
   }
 }

@@ -411,10 +411,71 @@
     "shortFeature": "簡易・徹底の2パック制"
   },
   {
+    "id": "osoujinikotto",
+    "name": "おそうじニコッと",
+    "category": "cleaning",
+    "rank": 3,
+    "top": false,
+    "catch": "4箇所 27,610円・6箇所 42,900円の定額制。汚れがひどくても追加料金は一切なし",
+    "serviceType": "フランチャイズ（全国の加盟店）",
+    "intro": "お好きな場所を選べる定額プランのハウスクリーニングです。<strong>ニコッとプラン（4箇所）27,610円、サンキュープラン（6箇所）42,900円</strong>（税込）。出張費・お見積り・追加料金は0円で、汚れがひどくても事前にお伝えした料金以外はかかりません。全国のおそうじニコッと加盟店が、それぞれの地域を担当します。",
+    "features": [
+      "ニコッとプラン（4箇所）27,610円・サンキュープラン（6箇所）42,900円",
+      "汚れがひどくても追加料金は一切なし",
+      "出張費・お見積りは無料",
+      "最短即日対応",
+      "累計施工実績10000件以上、お客様満足度98%（自社アンケート調べ）"
+    ],
+    "specs": [
+      {
+        "label": "ニコッとプラン（4箇所）",
+        "value": "27,610円（税込）／25,100円（税別）"
+      },
+      {
+        "label": "サンキュープラン（6箇所）",
+        "value": "42,900円（税込）／39,000円（税別）"
+      },
+      {
+        "label": "選べる箇所",
+        "value": "エアコン・浴室・レンジフード・キッチン・トイレ・洗面所・フローリング・窓サッシ・ベランダバルコニー"
+      },
+      {
+        "label": "追加料金",
+        "value": "一切なし（出張費・お見積りも無料）"
+      },
+      {
+        "label": "対応スピード",
+        "value": "最短即日対応"
+      },
+      {
+        "label": "サービス区分",
+        "value": "フランチャイズ（全国の加盟店が地域を担当）"
+      },
+      {
+        "label": "対応エリア",
+        "value": "全国"
+      },
+      {
+        "label": "備考",
+        "value": "駐車スペースがない場合、近隣のコインパーキング利用料は自己負担"
+      }
+    ],
+    "price": "4箇所 27,610円／6箇所 42,900円",
+    "area": "全国",
+    "editorNote": "",
+    "hasReview": true,
+    "officialUrl": "https://osoujinikotto.site/lp/a8-toiawase/",
+    "affUrl": "https://px.a8.net/svt/ejp?a8mat=4BGOWK+1QIJAQ+5ZAA+5YRHE",
+    "shortType": "フランチャイズ",
+    "shortPrice": "4箇所 27,610円／6箇所 42,900円",
+    "shortArea": "全国",
+    "shortFeature": "定額制・追加料金一切なし"
+  },
+  {
     "id": "yourmystar",
     "name": "ユアマイスター",
     "category": "cleaning",
-    "rank": 3,
+    "rank": 4,
     "top": false,
     "catch": "全国のプロを料金・口コミで比較できる予約プラットフォーム",
     "serviceType": "サービス仲介",
@@ -466,7 +527,7 @@
     "id": "nacduskin",
     "name": "ダスキン",
     "category": "cleaning",
-    "rank": 4,
+    "rank": 5,
     "top": false,
     "catch": "ダスキンのハウスクリーニング。年末割は12月18日（金）までの申し込みで見積もり価格より5%OFF",
     "serviceType": "ダスキン加盟店",
@@ -532,7 +593,7 @@
     "id": "migakuru",
     "name": "ミガクる",
     "category": "cleaning",
-    "rank": 5,
+    "rank": 6,
     "top": false,
     "catch": "空室清掃に特化した定額制。遺品整理後・売却前・退去前の実家清掃に最適",
     "serviceType": "自社サービス",
@@ -584,7 +645,7 @@
     "id": "kajitaku",
     "name": "カジタク",
     "category": "cleaning",
-    "rank": 6,
+    "rank": 7,
     "top": false,
     "catch": "初回1,100円OFF。WAON POINTも貯まる、見積もり訪問なしの一律料金",
     "serviceType": "自社サービス",
@@ -646,7 +707,7 @@
     "id": "tokyogas",
     "name": "東京ガスのハウスクリーニング",
     "category": "cleaning",
-    "rank": 7,
+    "rank": 8,
     "top": false,
     "catch": "事前見積なし・注文時に料金確定。エアコンは2台目以降9,900円（税込）〜",
     "serviceType": "自社サービス",
@@ -710,7 +771,7 @@
     "noCta": true,
     "name": "おそうじ本舗",
     "category": "cleaning",
-    "rank": 8,
+    "rank": 9,
     "top": false,
     "catch": "全国展開の大手ブランド・訪問見積もり無料",
     "serviceType": "自社サービス",
@@ -759,7 +820,7 @@
       "cleaning",
       "ihin"
     ],
-    "rank": 9,
+    "rank": 10,
     "top": false,
     "catch": "不用品回収とハウスクリーニングをまとめて依頼できる。1都3県は出張費0円",
     "serviceType": "自社施工",
@@ -881,7 +942,7 @@
     "id": "osoujimaster",
     "name": "お掃除マスター",
     "category": "cleaning",
-    "rank": 10,
+    "rank": 11,
     "top": false,
     "catch": "エアコン内部洗浄 10,780円〜。全国の加盟店が訪問し、出張費・追加料金なし",
     "serviceType": "加盟店紹介型",
@@ -934,7 +995,7 @@
     "id": "housecleaning110",
     "name": "ハウスクリーニング110番",
     "category": "cleaning",
-    "rank": 11,
+    "rank": 12,
     "top": false,
     "catch": "シェアリングテクノロジー運営。エアコン分解洗浄 15,200円〜、水回りセット 43,800円〜",
     "serviceType": "加盟店紹介型",
@@ -987,7 +1048,7 @@
     "id": "machino-housecleaning",
     "name": "あなたの町のハウスクリーニング屋さん",
     "category": "cleaning",
-    "rank": 12,
+    "rank": 13,
     "top": false,
     "catch": "自社スタッフが施工。14,300円〜、提示した金額から追加費用なし",
     "serviceType": "自社サービス",

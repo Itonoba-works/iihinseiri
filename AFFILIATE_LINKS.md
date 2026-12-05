@@ -30,6 +30,8 @@
 | `osoujimaster` | お掃除マスター | ハウスクリーニング | 新規提携 | 設定済み（ASP計測URL） |
 | `housecleaning110` | ハウスクリーニング110番 | ハウスクリーニング | 新規提携 | 設定済み（ASP計測URL） |
 | `machino-housecleaning` | あなたの町のハウスクリーニング屋さん | ハウスクリーニング | 新規提携 | 設定済み（ASP計測URL） |
+| `nacduskin` | ダスキン（ナック ダスキン事業部） | ハウスクリーニング | A8.net | **設定済み**（用途別 `affLp` 5種：aircon/bath/kitchen/toilet/house） |
+| `osoujinikotto` | おそうじニコッと | ハウスクリーニング | A8.net | **設定済み**（成果対象：ニコッとプラン・サンキュープラン。LINE経由の申込は否認） |
 
 ※ 設定状況は `src/data/companies.json` の `affUrl` が正です（この表はその写し）。提携・解除が決まったら同じタイミングで更新してください。
 ※ 提携ASPの列は `affUrl` のドメインから判定した表示です（例：`px.a8.net` → A8.net）。
