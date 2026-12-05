@@ -578,9 +578,9 @@ body:has(.wp-layout) { background:#fff; }
    手書き風の「NEW」（/images/icons/new-mark.svg。マーカー文字＋下線＋黄色のピッピッ線）を、サムネイル右上からはみ出させる。
    ときどき小さく揺れる。ピッピッ線の点滅は SVG 内で行う（動きを減らす設定では止まる） */
 .wp-card .thumb:has(.new-badge:not([hidden])) { overflow:visible; }
-.wp-card .thumb .new-badge { position:absolute; top:-30px; right:-10px; z-index:2; width:132px; line-height:0; transform-origin:60% 60%; animation:nb-wiggle 2.4s ease-in-out infinite; filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 0 2px #fff); }
+.wp-card .thumb .new-badge { position:absolute; top:-24px; right:-8px; z-index:2; width:106px; line-height:0; transform-origin:60% 60%; animation:nb-wiggle 2.4s ease-in-out infinite; filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 0 2px #fff); }
 .wp-card .thumb .new-badge img { position:static !important; width:100% !important; height:auto !important; object-fit:contain; }
 .wp-card .thumb .new-badge[hidden] { display:none; }
 @keyframes nb-wiggle { 0%,80%,100% { transform:rotate(0); } 85% { transform:rotate(5deg); } 90% { transform:rotate(-4deg); } 95% { transform:rotate(2deg); } }
 @media (prefers-reduced-motion: reduce) { .wp-card .thumb .new-badge { animation:none; } }
-@media (max-width: 600px) { .wp-card .thumb .new-badge { width:108px; top:-26px; right:-8px; } }
+@media (max-width: 600px) { .wp-card .thumb .new-badge { width:86px; top:-21px; right:-6px; } }
