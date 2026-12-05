@@ -124,7 +124,7 @@ AIの作業環境（使い捨てのサンドボックス）には、この PC �
 
 - **AFFリンクを差し替える** → `companies.json` の `affUrl` を書き換えるだけ（詳細: `README.md` 第1章）
 - **クライアントを増やす** → `companies.json` に1件＋`areas.json` に1件（詳細: `README.md` 第3章）
-- **記事を増やす** → `src/content/articles/`＋`pages.json`（詳細: `README.md` 第4章）
+- **記事を増やす** → `src/content/articles/`＋`pages.json`（`thumb`・`footerLabel` も書く）→ アイキャッチ生成 → **記事一覧・フッター・サイトマップに出ていることを確認するまでがセット**（詳細: `README.md`「記事を追加する」）
 - **GA4でCTA計測を入れる** → `docs/GA4計測_設定書.md`
 - **ASP提携の管理** → `AFFILIATE_LINKS.md`
 

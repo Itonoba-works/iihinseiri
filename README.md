@@ -325,10 +325,18 @@ src/data/companies.json
 
 1. `src/content/articles/{slug}.html` に本文を置く
 2. `src/data/pages.json` の**末尾**に1件足す（`type: "article"`）。末尾ほど新しい記事として、TOPの「新着・人気記事」と記事一覧の先頭に出ます
-3. アイキャッチ画像を `public/images/articles/{slug}.webp`（800×500px 目安）に置く
-4. フッターの「お役立ち情報」には `pages.json` の記事が自動で全件出る。表示名は記事の `footerLabel`（短い名前）に書く
+3. アイキャッチは `pages.json` に `"thumb": ["1行目", "2行目"]` を書き、`python3 scripts/make-thumbs.py` で作る（`public/images/articles/{slug}.webp` と `{slug}-s.webp`）
+4. `pages.json` に `footerLabel`（フッター用の短い名前）を必ず書く。フッターの「お役立ち情報」には記事が自動で全件出る
+5. **公開前に、記事一覧・フッター・サイトマップに出ていることを必ず確認する**（記事の追加は、この3か所への反映までがセット）
 
-サイトマップと記事一覧（`/articles.html`）には自動で追加されます。
+```bash
+npm run build
+grep -c "/articles/{slug}" dist/articles.html   # 記事一覧
+grep -o "footer-wide.*" dist/index.html | grep -c "/articles/{slug}"   # フッター
+grep -c "/articles/{slug}" dist/sitemap.xml     # サイトマップ
+```
+
+記事一覧（`/articles.html`）・TOPの新着・フッター・サイトマップは `pages.json` から自動で作られます。上の3つがすべて1以上なら反映済みです。
 
 ## OGP画像（SNS・Bing・Copilotの引用カードの画像）
 
