@@ -505,6 +505,7 @@ body .service-logo-area > .service-logo-link > img {
 .camp-menu li { padding: 4px 0; border-bottom: 1px dotted var(--border); }
 .camp-menu li:first-child { padding-top: 0; }
 .camp-menu b { color: var(--accent-dark); white-space: nowrap; }
+.article-body ul.camp-menu { padding: 0; margin: 0 13px 10px; }
 .camp-period {
   margin-bottom: 8px;
   padding: 8px 9px;
