@@ -683,3 +683,5 @@ body .service-logo-area > .service-logo-link > img {
 @media (max-width: 600px) { .camp-big .camp-big-num { font-size: 54px; } }
 /* 本文中で割引率を強調する（ナックダスキン料金一覧の5%OFFなど） */
 .em-off { color: #D8201F; font-size: 1.6em; font-weight: 900; line-height: 1.2; letter-spacing: .01em; padding: 0 2px; vertical-align: -0.08em; }
+.article-body ul.camp-menu li b { font-weight: 800 !important; color: #D8201F; font-size: 1.15em; }
+.camp-big .camp-big-num.sm { font-size: 44px; }
