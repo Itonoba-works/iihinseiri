@@ -30,6 +30,9 @@
       var lead = sec.previousElementSibling;
       var cta = sec.nextElementSibling;
       if (lead && lead.tagName === "P") sec.insertBefore(lead, sec.firstChild);
+      /* 3社カード直前の見出し（h2）も一緒に運ぶ。残すと本文に中身のない見出しだけが残る */
+      var head = sec.previousElementSibling;
+      if (head && head.tagName === "H2") sec.insertBefore(head, sec.firstChild);
       if (cta && cta.classList && cta.classList.contains("article-cta")) sec.appendChild(cta);
       band.appendChild(sec);
     }
