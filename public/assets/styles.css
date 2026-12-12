@@ -1789,3 +1789,7 @@ body { -webkit-font-smoothing: auto; }
 .pick-band .pick-recommend-wrap > h2 { display:table; max-width:100%; background:#E35F00; color:#fff; border:0; border-radius:3px; padding:10px 18px; font-size:20px; line-height:1.5; position:relative; margin:0 0 28px; }
 .pick-band .pick-recommend-wrap > h2::after { content:""; display:block; position:absolute; left:20px; bottom:-8px; border:8px solid transparent; border-top-color:#E35F00; border-bottom:0; }
 @media (max-width:768px) { .pick-band .pick-recommend-wrap > h2 { font-size:18px; padding:9px 14px; } }
+/* 4社並べるときの3社カード（大掃除の記事など） */
+.pick-recommend.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width:1100px) { .pick-recommend.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width:768px) { .pick-recommend.four { grid-template-columns: 1fr; } }
