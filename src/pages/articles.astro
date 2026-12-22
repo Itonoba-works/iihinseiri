@@ -5,7 +5,7 @@
 import Base from '../layouts/Base.astro';
 import StickyCta from '../components/StickyCta.astro';
 import WpSideNav from '../components/WpSideNav.astro';
-import pages from '../data/pages.json';
+import { pages } from '../lib/visible.js';
 
 const articles = pages.filter((p) => p.type === 'article').slice().reverse();
 const shortTitle = (t) => String(t || '').replace(/【[^】]*】/g, '').trim();

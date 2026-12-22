@@ -1,7 +1,7 @@
 ---
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import AdArticleMid from '../../components/AdArticleMid.astro';
-import pages from '../../data/pages.json';
+import { pages } from '../../lib/visible.js';
 import kigenTool from '../../content/parts/kigen-tool.html?raw';
 
 const bodies = import.meta.glob('../../content/articles/*.html', { query: '?raw', import: 'default', eager: true });

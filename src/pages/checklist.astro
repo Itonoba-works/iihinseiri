@@ -6,7 +6,7 @@ import WpSideNav from '../components/WpSideNav.astro';
 import Base from '../layouts/Base.astro';
 import StickyCta from '../components/StickyCta.astro';
 import groups from '../data/checklist.json';
-import companies from '../data/companies.json';
+import { companies } from '../lib/visible.js';
 
 const total = groups.reduce((n, g) => n + g.items.length, 0);
 const hasAff = companies.some((c) => c.affUrl);

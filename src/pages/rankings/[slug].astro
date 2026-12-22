@@ -3,8 +3,8 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import CompareTable from '../../components/CompareTable.astro';
 import CompanyBlock from '../../components/CompanyBlock.astro';
 import { resolveAff, affFirst } from '../../lib/aff.js';
-import pages from '../../data/pages.json';
-import companies from '../../data/companies.json';
+import { pages } from '../../lib/visible.js';
+import { companies } from '../../lib/visible.js';
 
 const intros = import.meta.glob('../../content/rankings/*.intro.html', { query: '?raw', import: 'default', eager: true });
 const outros = import.meta.glob('../../content/rankings/*.outro.html', { query: '?raw', import: 'default', eager: true });

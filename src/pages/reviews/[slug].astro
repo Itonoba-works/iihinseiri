@@ -2,8 +2,8 @@
 import { emph } from '../../lib/emph.js';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import AffLink from '../../components/AffLink.astro';
-import pages from '../../data/pages.json';
-import companies from '../../data/companies.json';
+import { pages } from '../../lib/visible.js';
+import { companies } from '../../lib/visible.js';
 
 const bodies = import.meta.glob('../../content/reviews/*.html', { query: '?raw', import: 'default', eager: true });
 

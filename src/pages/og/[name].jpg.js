@@ -8,8 +8,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import pages from '../../data/pages.json';
-import companies from '../../data/companies.json';
+import { pages } from '../../lib/visible.js';
+import { companies } from '../../lib/visible.js';
 
 const img = (p) => path.join(process.cwd(), 'public/images', p);
 const exists = (p) => fs.existsSync(img(p));

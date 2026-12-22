@@ -3,7 +3,7 @@
    2) 無ければ、タグ（catTag を「／」で分けたもの）が重なる記事
    3) それでも足りなければ新しい記事から補う
    レビューは業者のカテゴリで記事を選ぶ（REVIEW_RELATED）。 */
-import pages from '../data/pages.json';
+import { pages } from '../lib/visible.js';
 
 const articles = pages.filter((p) => p.type === 'article');
 const bySlug = Object.fromEntries(articles.map((p) => [p.slug, p]));

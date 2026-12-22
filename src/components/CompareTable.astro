@@ -1,7 +1,7 @@
 ---
 import { emph } from '../lib/emph.js';
 /* 比較表は companies.json から自動生成。20社になっても列は変わらない */
-import companies from '../data/companies.json';
+import { companies } from '../lib/visible.js';
 import AffLink from './AffLink.astro';
 import { affFirst } from '../lib/aff.js';
 const { category = 'ihin' } = Astro.props;

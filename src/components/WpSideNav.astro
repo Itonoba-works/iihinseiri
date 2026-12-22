@@ -1,8 +1,8 @@
 ---
 /* TOP・記事一覧で共通のサイドバー（比較する／タグ／業者の徹底解説）
    タグは記事の catTag を「／」で分けたもの。押すとTOPのサイト内検索にかかる */
-import companies from '../data/companies.json';
-import pages from '../data/pages.json';
+import { companies } from '../lib/visible.js';
+import { pages } from '../lib/visible.js';
 import site from '../data/site.json';
 /* ツールはヘッダーの「ツール」メニュー（site.json nav の tools）と同じものを出す */
 const tools = (site.nav.find((n) => n.key === 'tools') || {}).children || [];

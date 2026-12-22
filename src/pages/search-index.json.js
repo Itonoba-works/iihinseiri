@@ -1,5 +1,5 @@
-import pages from '../data/pages.json';
-import companies from '../data/companies.json';
+import { pages } from '../lib/visible.js';
+import { companies } from '../lib/visible.js';
 import { freshen } from '../lib/freshen.js';
 import fs from 'node:fs';
 import path from 'node:path';

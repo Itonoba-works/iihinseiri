@@ -5,11 +5,23 @@
    pages.json などの元データは書き換えない（【2026年10月最新】のままでよい）。 */
 import { freshen } from './lib/freshen.js';
 import { prettify } from './lib/prettyUrl.js';
+import { hiddenIds } from './lib/visible.js';
+
+/* 非表示中の業者（companies.json の "hidden": true）の個別ページへのリンクを外し、文字だけ残す */
+function unlinkHidden(html) {
+  for (const id of hiddenIds) {
+    const re = new RegExp('<a\\b[^>]*href="/reviews/' + id + '(?:\\.html)?(?:#[^"]*)?"[^>]*>([\\s\\S]*?)</a>', 'g');
+    html = html.replace(re, '$1');
+    /* data-if-shown="{id}" を付けた li は、その業者の非表示中だけ丸ごと外す */
+    html = html.replace(new RegExp('<li\\b[^>]*data-if-shown="' + id + '"[^>]*>[\\s\\S]*?</li>\\s*', 'g'), '');
+  }
+  return html.replace(/ data-if-shown="[^"]*"/g, '');
+}
 
 export async function onRequest(_ctx, next) {
   const res = await next();
   const type = res.headers.get('content-type') || '';
   if (!type.includes('text/html')) return res;
   const html = await res.text();
-  return new Response(prettify(freshen(html)), { status: res.status, headers: res.headers });
+  return new Response(prettify(unlinkHidden(freshen(html))), { status: res.status, headers: res.headers });
 }

@@ -1,6 +1,6 @@
 import { prettyPath } from '../lib/prettyUrl.js';
-import pages from '../data/pages.json';
-import companies from '../data/companies.json';
+import { pages } from '../lib/visible.js';
+import { companies } from '../lib/visible.js';
 
 /* /sitemap.xml を静的生成する。ページを追加したら pages.json / companies.json
    に載せるだけでサイトマップにも自動で反映される。 */

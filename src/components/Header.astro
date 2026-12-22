@@ -1,7 +1,7 @@
 ---
 import site from '../data/site.json';
-import companies from '../data/companies.json';
-import pages from '../data/pages.json';
+import { companies } from '../lib/visible.js';
+import { pages } from '../lib/visible.js';
 const { active = '' } = Astro.props;
 
 // 一括見積もりCTAの遷移先を companies.json から解決
