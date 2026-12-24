@@ -483,6 +483,10 @@
     ],
     "specs": [
       {
+        "label": "料金（おまかせエアコンクリーニング・税込）",
+        "value": "壁掛け通常タイプ 9,800円／お掃除機能付き 16,800円／エアコン×お風呂 19,800円"
+      },
+      {
         "label": "料金目安（空室清掃）",
         "value": "1R 15,290円／1K 19,800円／1DK 23,100円／1LDK 31,900円／2LDK 39,600円／3LDK 55,000円／4LDK 69,300円（一例）"
       },
@@ -514,7 +518,7 @@
     "officialUrl": "https://yourmystar.jp/",
     "affUrl": "https://px.a8.net/svt/ejp?a8mat=4BCGFP+691VG2+4HQS+BW0YB&a8ejpredirect=https%3A%2F%2Fyourmystar.jp%2Fc0_1%2F",
     "shortType": "サービス仲介",
-    "shortPrice": "1R 15,290円〜／1LDK 31,900円〜（一例）",
+    "shortPrice": "エアコン 9,800円〜／1R 15,290円〜（一例）",
     "shortArea": "全国",
     "shortFeature": "料金・口コミで比較／おまかせ手配も可"
   },
