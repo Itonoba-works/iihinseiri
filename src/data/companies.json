@@ -754,11 +754,16 @@
       "hayawari": "https://kaji.tokyo-gas.co.jp/special/oosouji-hayawari/",
       "ac": "https://kaji.tokyo-gas.co.jp/special/airconditioner-1100off"
     },
-    "affUrl": "https://t.afi-b.com/visit.php?a=R15270v-p7484330_i&p=o994667m",
+    "affUrl": "https://t.afi-b.com/visit.php?a=R15270v-C7648036_h&p=o994667m",
     "affLp": {
       "hayawari": "https://t.afi-b.com/visit.php?a=R15270v-p7484330_i&p=o994667m",
       "set10": "https://t.afi-b.com/visit.php?a=R15270v-L7484379_0&p=o994667m",
-      "ac": "https://t.afi-b.com/visit.php?a=R15270v-G7484380_N&p=o994667m"
+      "ac": "https://t.afi-b.com/visit.php?a=R15270v-G7484380_N&p=o994667m",
+      "osowari": "https://t.afi-b.com/visit.php?a=R15270v-C7648036_h&p=o994667m",
+      "rb10": "https://t.afi-b.com/visit.php?a=R15270v-W7648037_Y&p=o994667m",
+      "ac1100": "https://t.afi-b.com/visit.php?a=R15270v-e7648038_z&p=o994667m",
+      "yuugata": "https://t.afi-b.com/visit.php?a=R15270v-m7648039_z&p=o994667m",
+      "fukusuu": "https://t.afi-b.com/visit.php?a=R15270v-c7648101_M&p=o994667m"
     },
     "shortType": "自社サービス",
     "shortPrice": "壁掛けエアコン 13,200円〜",
