@@ -8,30 +8,32 @@
 
 ## このリポジトリの作業の渡し方
 
-**2026-10-19 から、AI が本番（`main`）まで push します。** 人間はパッチを当てる作業をしません。
+**AI が直接 commit・push します。まずプレビュー（`site-wp`）に出し、本番（`main`）に出すのは「本番化」と伝えたときだけです。** 人間はパッチを当てる作業をしません。
 
-- 変更の依頼は **チャットで日本語で伝えるだけ**。パッチの受け渡しは行いません。
-- AI は次の順で作業し、最後に本番へ push します。
+- 変更の依頼は **チャットで日本語で伝えるだけ**。
+- AI は次の順で作業します。
 
 ```
-git pull --rebase           # 最新の main を取り込む
+git fetch origin                 # 最新を取り込む
 （編集）
 npm run check && npm run build   # 検証。NG なら push しない
 git add -A && git commit -m "変更の内容"
-git push origin main        # ← ここまで AI が実行
+git push origin HEAD:site-wp     # プレビュー https://site-wp.iihinseiri.pages.dev
+# 「本番化」と言われたら
+git push origin HEAD:main        # 本番 https://iihinseiri.com（早送りのみ）
 ```
 
 - **push 後に Cloudflare Pages が自動でビルド・公開**します（数十秒〜数分）。
-- **画像（.webp など）も AI が直接置いてコミットできます。** パッチ運用時の「画像は渡せない」制約はなくなります。
-- 失敗したとき（`patch failed` / ビルド NG / push 拒否）は、AI が原因を報告して止まります。
-  勝手に別の方法へ切り替えません。
-- **`main` への直 push が本番反映**です。戻したいときは `git revert <コミット>` を AI に依頼してください。
+- **画像（.webp など）も AI が直接置いてコミットできます。** 広告主の画像は、人間が `public/images/ads/` に置いて push してもかまいません。
+- 失敗したとき（ビルド NG / push 拒否）は、AI が原因を報告して止まります。勝手に別の方法へ切り替えません。
+- 本番を戻したいときは `git revert <コミット>` を AI に依頼してください。`git push --force` は使いません。
 - 詳しいルール（AI が守るべきこと・触ると壊れるもの）は [`AGENTS.md`](./AGENTS.md)。
 
-### AI に push させるための認証（初回のみ・各セッションで必要）
+### AI に push させるための認証
 
-AI の作業環境（使い捨てのサンドボックス）には、この PC の git 認証情報がありません。
-そのため **Fine-grained PAT** を渡します。
+Claude の GitHub App に `Itonoba-works/iihinseiri` を追加済みです（GitHub → Settings → Applications → Claude → Configure → Repository access）。AI はそのまま push できます。
+
+App を使えない環境では、**Fine-grained PAT** を渡します。
 
 1. GitHub → 右上アイコン → **Settings** → 左メニュー最下部 **Developer settings**
 2. **Personal access tokens** → **Fine-grained tokens** → **Generate new token**
@@ -39,12 +41,12 @@ AI の作業環境（使い捨てのサンドボックス）には、この PC �
    - Token name: `iihinseiri-push`
    - Expiration: `90 days`（好みで短くても可）
    - Repository access: **Only select repositories** → `Itonoba-works/iihinseiri`
-   - Permissions → Repository permissions → **Contents: Read and write**（`Metadata: Read-only` は自動で付く）
-4. 生成された `github_pat_…` をチャットに貼る
+   - Permissions → Repository permissions → **Contents: Read and write**
+4. 生成された `github_pat_…` をチャットに貼る。不要になったら同画面で **Revoke** する
 
-- トークンは**そのリポジトリの Contents 以外を触れません**。不要になったら同画面で **Revoke** すれば即無効です。
-- サンドボックスはセッションごとに作り直されるため、**新しいセッションでは再度渡す**必要があります。
-- チャット履歴に残る点が気になる場合は、**90日より短い期限**にするか、作業後に Revoke してください。
+### 毎月1日の自動ビルド
+
+GitHub Actions の `monthly-rebuild` が、毎月1日 0:10 ごろ（日本時間）に Cloudflare Pages を作り直し、記事タイトルの【〇年〇月最新】を今月にします。Cloudflare のデプロイフックの URL を、GitHub の Repository secret `CF_DEPLOY_HOOK` に登録してあります（2027-01-02）。1日以外の実行は、何もせず成功で終わります。
 
 ## セットアップ
 
@@ -104,7 +106,7 @@ src/data/companies.json
 - レビュー記事　ヒーローCTA・末尾CTA・サイドバー
 - 全ページ共通　ヘッダーの「一括見積はこちら」・ドロワー・追従バー（遷移先は `site.json` の `estimateAffId` で指定した業者）
 
-### 対象18社のID
+### 対象20社のID
 
 | ID | 業者名 | カテゴリ |
 |---|---|---|
@@ -125,6 +127,9 @@ src/data/companies.json
 | `osoujimaster` | お掃除マスター | ハウスクリーニング（加盟店紹介型） |
 | `housecleaning110` | ハウスクリーニング110番 | ハウスクリーニング（東証上場のシェアリングテクノロジー運営） |
 | `machino-housecleaning` | あなたの町のハウスクリーニング屋さん | ハウスクリーニング（地域密着・自社スタッフ） |
+| `rcleaning` | アールクリーニング | ハウスクリーニング（エアコンと不用品回収で案件が別。`lpByCat`） |
+| `nacduskin` | ダスキン（ナック ダスキン事業部） | ハウスクリーニング（表示名は「ダスキン」。用途別 `affLp` 5種） |
+| `nikotto` | おそうじニコッと | ハウスクリーニング |
 
 ---
 
@@ -363,20 +368,24 @@ grep -c "/articles/{slug}" dist/sitemap.xml     # サイトマップ
 
 `/reviews/tokyogas.html` は、ほかのレビュー記事と違い **LP単体で完結**するように作っています。編集するときは下のルールを守ってください。
 
-## 5-1. ページの構成
+## 5-1. ページの構成（2026-12-25 に今のキャンペーンへ差し替え）
 
 | 順 | ブロック | 内容 |
 |---|---|---|
-| 1 | ヒーロー | 企業バナー（`/images/companies/tokyogas.webp` 300×250）＋評価・料金要点・CTA |
-| 2 | キャンペーンカード3枚 | ①セットメニュー10%OFF ②大掃除早割 ③エアコンまとめてお得 |
-| 3 | 中段バナー | `/images/ads/tokyogas_oosouji.webp`（960×318）＋直下にキャンペーン期間 |
-| 4 | 料金表・早割・2点セット・選ぶ理由・流れ・向く人・FAQ6・締めCTA | |
+| 1 | ヒーロー | 企業バナー（`/images/companies/tokyogas.webp` 300×250）＋料金要点・CTA |
+| 2 | キャンペーンカード | 開催中のキャンペーンを1枚ずつ（`camp-card`） |
+| 3 | 料金表 | |
+| 4 | キャンペーンごとのセクション | **1キャンペーン＝1セクション**。「見出し → そのキャンペーンのバナー（`/images/ads/tokyogas_*.png` 無加工）→ キャンペーン期間 → 説明 → 価格表 → ボタン」の順 |
+| 5 | 選ぶ理由・流れ・向く人・FAQ・締めCTA | |
+
+バナーだけをまとめて並べない。キャンペーンが終わったら、そのカードとセクションを外す（指示を受けてから）。
 
 ## 5-2. カードに入れてよい情報（これ以外は入れない）
 
-**キャンペーン正式名 / 対象メニュー / 注文期間・作業期間 / クーポンコード / CTA** の5つだけ。
+**キャンペーン正式名 / 大きな数字（割引の内容）/ 対象メニューと価格 / 注文期間・作業期間 / クーポンコード / CTA**。
 
-- 入れないもの：`01/02/03` の番号、「いちばん人気」バッジ、価格の見出し、説明文の段落、箇条書きの価格羅列。
+- 割引の数字は、見出しの下に大きく赤で入れる（`camp-big`／`camp-big-num sm`）。対象メニューの価格は赤の太字。
+- 入れないもの：`01/02/03` の番号、「いちばん人気」バッジ、説明文の段落。
 - 期間は本文段落で長々と説明せず、**カード内とバナー直下の枠に表示**する。
 
 ## 5-3. 見た目のルール（重要）
@@ -390,31 +399,38 @@ grep -c "/articles/{slug}" dist/sitemap.xml     # サイトマップ
 | 余白調整 | 高さを詰めたいときは**余白と要素の取捨で調整する。文字サイズを下げない**（過去に 9〜10.5px まで落として作り直した経緯あり） |
 | 3枚の揃え | `.camp-menu` の `flex: 1 0 auto` で下端を揃える。期間枠・クーポン帯・CTA のY座標が3枚で一致すること |
 
-## 5-4. クーポンコード（3つ・すべて入力必須）
+## 5-4. キャンペーンとリンク（`affLp` のキー）
 
-| コード | 対象キャンペーン | 遷移先キー |
-|---|---|---|
-| `2SET261C` | 対象のセットメニュー10%OFF | `affLp.set10` |
-| `hayawari261C` | 大掃除早割（`2SET261C` と併用不可） | `affLp.hayawari` |
-| `AC126E` | エアコンまとめてお得 | `affLp.ac` |
+キャンペーンごとに afb のリンクを発行し、`companies.json` の `affLp` に入れる。本文では `data-aff="tokyogas" data-aff-lp="{キー}"`。
+
+| キー | キャンペーン | クーポン | 注文期限 |
+|---|---|---|---|
+| `osowari` | 大掃除遅割（水まわりセットがさらに10%OFF） | `osowari2612` | 2027-01-10 |
+| `rb10` | レンジフード・浴室10%OFF | `RFYS26` | 2026-12-28（終了） |
+| `ac1100` | エアコンクリーニング1台目1,100円OFF | `AC1226R` | 2026-12-28（終了） |
+| `yuugata` | 夕方利用でギフトポイント1,000ポイント | なし（自動エントリー） | 2026-12-26（終了） |
+| `fukusuu` | エアコンまとめてお得（2台目以降9,900円） | なし | 期限の記載なし |
+
+- 既定のリンク（`affUrl`）は、そのとき一番長く続くキャンペーンにする（いまは大掃除遅割）。
+- 古いキー `hayawari`・`set10`・`ac`（2026年秋のキャンペーン。クーポン `hayawari261C`・`2SET261C`・`AC126E`）は終了。本文では使わない。
 
 ## 5-5. コピーのルール
 
 - キャンペーン告知型で書く。見本：「今ならクーポンご利用でさらに5%OFFキャンペーン実施中！申し込みは11月15日まで！」
 - 各H2も「〜！申し込みは○月○日まで！」の形に揃える。
 - 説教調・上から目線の文、「このページをもう一度見返してください」等の指示口調、`→` での誘導文は禁止。
-- **CTAは固定文言**。レビューページ内は `詳しくはこちら`（全10箇所）、記事・比較ページは「公式サイトを見る」「詳細はこちらから」、ヘッダー系は「一括見積はこちら」。新しい言い回しを作らない。
+- **CTAは固定文言**。東京ガスのページ内は `詳しくはこちら`、記事・比較ページは「公式サイトを見る」「詳細はこちらから」、ヘッダー系は「一括見積はこちら」。新しい言い回しを作らない。
 
 ## 5-6. 編集したあとの確認手順
 
 ```bash
-npm run check                 # 画像比率の警告3件（emeao / ihinnoseiriyasan / minnano）のみ許容
-npm run build                 # 31ページ生成されること
+npm run check                 # エラー0件であること（画像の警告6件は既知）
+npm run build                 # Complete! と出ること
 ```
 
 1. **CSSを変えたら `src/data/site.json` の `assetVersion` を必ず上げる**（例 `20261020a`）。
    Cloudflare のHTMLエッジキャッシュが残り、古いCSSが数十秒〜配信され続けるため。
-2. 本番反映後、`https://iihinseiri.com/reviews/tokyogas.html` を開き、`page-review.css?v=<新しい値>` になっているか確認する。
+2. 本番反映後、`https://iihinseiri.com/reviews/tokyogas` を開き、`page-review.css?v=<新しい値>` になっているか確認する。
 3. カード単体の見た目は、CSSをインライン化した検証用HTMLを `gsk screenshot` で撮って確認すると速い。
 
 ## 5-7. 変更履歴（2026-10-19〜20）
@@ -538,10 +554,10 @@ public/
   images/brand/logo.png  ヘッダーロゴ
 ```
 
-## URL は旧版と同一
+## URL とファイル名
 
-`build.format: 'file'` を指定しているため、`/articles/trouble.html` のように **.html 付きのURL**になります。
-旧URLからのリダイレクトは `public/_redirects` に書きます（例：旧 `/articles/akutoku.html` → `/articles/trouble.html`）。
+`build.format: 'file'` を指定しているため、出力されるファイルは `articles/trouble.html` の形です。**公開する URL は `.html` なし**（`/articles/trouble`）で、古い `.html` 付きの URL は Cloudflare Pages が転送します（下の「URLは .html なしで出力する」を参照）。
+旧URLからのリダイレクトは `public/_redirects` に書きます（例：旧 `/articles/akutoku` → `/articles/trouble`）。
 
 - **`_redirects` と `_headers` は `public/` の直下に置きます。** サブフォルダ（例：`public/assets/`）に置くと Cloudflare はファイルを解析せず、リダイレクトもヘッダーも一切効きません。
 - **`public/404.html` は消さないでください。** これが無いと Cloudflare Pages は「SPA（単一ページアプリ）」と判断し、存在しないURLでもトップページを**ステータス200** で返します。
@@ -561,6 +577,16 @@ public/
 - Cloudflare Pages は `/foo.html` を `/foo` に転送するため、サイト内リンク・canonical・og:url・構造化データ・サイトマップ・検索インデックスはすべて `.html` なしのURLにする。
 - 実装：`src/lib/prettyUrl.js`（middleware でHTML出力時に変換）、sitemap.xml.js / search-index.json.js は直接 `.html` なしで出力。`_redirects` の転送先も `.html` なし。
 - ファイル名（astro.config の build.format 'file'）は変えない。
+
+## 業者を一時的に非表示にする（hidden）
+- 広告主のサイトのメンテナンスなど、成果が出ない期間に使う。`companies.json` の業者に `"hidden": true` を付ける。
+- 個別ページ（`/reviews/{id}`）を作らず、TOP・フッター・サイドバー・比較ページ・検索・サイトマップから外す。本文中の `/reviews/{id}` へのリンクは文字だけになる。`data-if-shown="{id}"` を付けた `<li>` は、非表示の間だけ行ごと消える。
+- 戻すときは `"hidden": true` を消すだけ。本文のHTMLは触らない。
+- 実装：`src/lib/visible.js`（一覧用のデータ）、`src/middleware.js`（リンクの除去）。アフィリエイトのURL解決（`aff.js`・`AffLink`）は全社のまま読む。
+
+## 口コミページの「この記事の要点」
+- `pages.json` の `keyPoints` に書く。空のときは、業者データから「サービス形態・料金目安・対応エリア」が自動で出る。
+- キャンペーン中の業者は、キャンペーン → 料金 → エリアの順で手で書く。
 
 ## 同じ広告主で案件が分かれている場合（lpByCat / affLp）
 - 例：アールクリーニングは A8 で「エアコンクリーニング（トップ）」と「不用品回収」が別案件。

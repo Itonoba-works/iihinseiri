@@ -14,50 +14,44 @@
 
 ## 0. 作業の渡し方（これが最優先）
 
-**2026-10-19 から、AI が `main` まで直接 push します。パッチの受け渡しは廃止しました。**
-（それ以前の「AIはパッチ1つで渡す」ルールは無効です。過去の会話やメモに残っていても従わないでください。）
+**AI が直接 commit・push します。まずプレビュー（`site-wp`）に出し、本番（`main`）に出すのは人間が「本番化」と言ったときだけです。**
+（2026-10-19 にパッチの受け渡しを廃止。2026-11 から「プレビュー → 本番化」の2段階。それ以前のルールが過去の会話やメモに残っていても従わないでください。）
+
+| ブランチ | 反映先 |
+|---|---|
+| `site-wp` | プレビュー https://site-wp.iihinseiri.pages.dev |
+| `main` | 本番 https://iihinseiri.com |
 
 ### 人間がやること
 
 - チャットで変更を依頼する
-- 結果を確認する（本番URLを見る）
-
-パッチを当てる作業、commit、push は**しません**。
+- プレビューを見て、よければ「本番化」と伝える
+- 広告主の画像を `public/images/ads/` に置いて push する（必要なときだけ）
 
 ### AIがやること（この順で必ず実行）
 
 ```bash
-git fetch origin main          # 1. 最新の main を取得
-git rebase origin/main         # 2. 未pushのコミットがあれば載せ直す
-# 3. 編集する
-npm run check && npm run build # 4. 検証。NGなら push しない
-git add -A
-git commit -m "変更の内容"
-git push origin main           # 5. 本番へ push（Cloudflare Pages が自動デプロイ）
+git fetch origin                       # 1. 最新を取得（人間が main に画像を push していたら site-wp にマージ）
+# 2. 編集する
+npm run check && npm run build         # 3. 検証。NGなら push しない
+git add -A && git commit -m "変更の内容"
+git push origin HEAD:site-wp           # 4. プレビューへ push → 人間に見せる
+# ―― 人間が「本番化」と言ったら ――
+git merge-base --is-ancestor origin/main HEAD   # 5. main が祖先であることを確認
+git push origin HEAD:main              # 6. 本番へ（早送り）。Cloudflare Pages が自動デプロイ
 ```
 
+- **「本番化」の指示がないかぎり `main` に push しない。** 1回の「本番化」は、その時点の内容にだけ有効。
 - **検証が NG なら push しない。** 原因を報告して止まる。勝手に別方式へ切り替えない。
 - **`git push --force` は禁止。** 履歴を書き換えない。
-- push 後は `git ls-remote origin refs/heads/main` で**リモートのSHAが進んだことを確認**する。
+- push 後は `git ls-remote origin refs/heads/main refs/heads/site-wp` で**リモートのSHAを確認**して報告する。
 - 本番を戻すときは `git revert <コミット>`（履歴を消さない）。
+- 文言を変えるときは、先に案を見せ、OK をもらってから書く。指示されていない変更はしない。
 
-### 認証（セッションごとに必要）
+### 認証
 
-AIの作業環境（使い捨てのサンドボックス）には、この PC の git 認証情報がない。
-**Fine-grained PAT** をチャットで渡す。
-
-- 対象: `Itonoba-works/iihinseiri` のみ
-- 権限: **Contents: Read and write** のみ
-- 手順の詳細は [`README.md`](./README.md) の「このリポジトリの作業の渡し方」
-
-### パッチ運用から変わったこと
-
-| 項目 | 以前 | 現在 |
-|---|---|---|
-| 変更の受け渡し | `git apply` 用パッチ1ファイル | AIが直接 commit / push |
-| 画像（.webp等） | パッチに入らないので人間が配置 | AIが直接コミットできる |
-| 本番反映 | 人間が push | AIが push → Cloudflare Pages が自動ビルド |
-| 失敗時 | 人間がエラーを貼る | AIが検知して停止・報告 |
+Claude の GitHub App に `Itonoba-works/iihinseiri` を追加済みで、AI はそのまま push できます。PAT をチャットに貼る必要はありません。
+（App を使えない環境だけ、`README.md` の手順で Fine-grained PAT を使う。）
 
 ### 変わっていないこと
 
@@ -167,3 +161,15 @@ npm run build     # ビルド（checkはbuildにも組み込み済み）
 **数字・出典**
 - **金額の「税込」は表のセルに書かない。** 表は見出し（例：`料金（税込）`）に1回だけ書き、セルは「27,610円」「11,000円〜」のように数字だけにする。業者データの specs も、ラベル側に（税込）を付け、値には書かない。
 - 料金・条件は広告主の資料と公式ページで確認できたものだけ。確認できないものは書かず「未確認」と報告する。
+
+**口コミページ（/reviews/）の形**
+- 決まった形を守る：結論（こんな方に向いています）／強みと確認したい点／料金プラン／申し込みから作業完了までの流れ／よくある質問（公式の原文のまま）。「運営会社」など独自の章を足さない。
+- キャンペーンが複数あるときは、キャンペーンごとにセクションを分ける。順番は「見出し → そのキャンペーンのバナー → 期間 → 説明 → 価格表 → ボタン」。バナーを並べるだけにしない。
+- キャンペーンの数字は大きく赤で強調する（枠の中は `camp-big`、本文は `em-off`）。
+- 「この記事の要点」は `pages.json` の `keyPoints` に、そのページの一番の売り（キャンペーン）から書く。
+- 読者目線で書く。ASP の資料の言葉（ターゲット層の呼び名など）をそのまま載せない。
+- `<!--mid-cta-->` を手で書かない（テンプレートが自動で入れる。二重になるとページの後半が消える）。
+- ASP の否認条件に当たる案内（例：LINE 経由の申込、対象外のサービス）は載せない。
+
+**一時的に非表示にする**
+- 成果が出ない期間（広告主のメンテナンスなど）は、`companies.json` の業者に `"hidden": true` を付ける。個別ページと、サイト内のリンクがまとめて消える。外せば元どおり（`src/lib/visible.js`）。
